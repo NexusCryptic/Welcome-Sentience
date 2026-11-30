@@ -50,6 +50,23 @@ export function formatARXState(s){return state4(s).map(x=>x.toString(16).padStar
 export function inorder(t,out=[]){if(!t)return out;inorder(t.left,out);out.push(t.key);inorder(t.right,out);return out;}
 export function serializeTree(t){return t?"("+serializeTree(t.left)+String(t.key)+serializeTree(t.right)+")":".";}
 export function dyckEncoding(t){return t?"("+dyckEncoding(t.left)+")"+dyckEncoding(t.right):"";}
+function oneRotationNeighbors(t){
+ const out=[];
+ if(t.left){const l=t.left;out.push({key:l.key,left:l.left,right:{key:t.key,left:l.right,right:t.right}});}
+ if(t.right){const r=t.right;out.push({key:r.key,left:{key:t.key,left:t.left,right:r.left},right:r.right});}
+ if(t.left)for(const child of oneRotationNeighbors(t.left))out.push({...t,left:child});
+ if(t.right)for(const child of oneRotationNeighbors(t.right))out.push({...t,right:child});
+ return out;
+}
+/** Build the associahedron K4 / Tamari rotation graph from actual tree rotations. */
+export function catalanRotationGraph(trees=CATALAN_C3){
+ const byEncoding=new Map(trees.map(t=>[serializeTree(t.root),t.id])),edgeSet=new Set();
+ for(const item of trees)for(const neighbor of oneRotationNeighbors(item.root)){
+  const target=byEncoding.get(serializeTree(neighbor));
+  if(target&&target!==item.id){const pair=[item.id,target].sort();edgeSet.add(pair.join("|"));}
+ }
+ return {nodes:trees.map(t=>({id:t.id,encoding:serializeTree(t.root)})),edges:[...edgeSet].map(x=>x.split("|"))};
+}
 export function validateCatalanFamily(trees=CATALAN_C3){
  if(trees.length!==5)return {valid:false,reason:"C3 must contain exactly five trees."};
  const enc=new Set(),paths=new Set();
