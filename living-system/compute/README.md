@@ -40,6 +40,19 @@ Each receipt commits to job and segment identity; route/tree ID and canonical tr
 
 The browser ledger appends records to IndexedDB, verifies the previous-hash chain, and exports JSONL. IndexedDB is local browser storage, not a distributed blockchain or legal-signature service. Server-side append-only storage, signed identity, consensus/finality, and external anchoring are separate integrations.
 
+## Blockchain accountability extension boundary
+
+The current implementation provides a locally verifiable SHA-256 receipt chain. It does not yet provide distributed consensus, author identity, trusted time, or legal admissibility. The intended extension path is:
+
+1. Canonicalize each receipt and verify its payload hash.
+2. Sign the receipt hash with an authorized Ed25519 identity key (not yet configured).
+3. Batch receipt hashes into a Merkle root (not yet implemented).
+4. Anchor that root to a selected public or permissioned chain (not yet configured).
+5. Have a smart contract validate the published receipt schema and authorization policy (not yet implemented).
+6. Preserve identity, timestamp, custody, retention, and jurisdictional records for any later evidentiary use.
+
+A blockchain anchor can make a previously published commitment tamper-evident under the selected chain's consensus assumptions. It does not prove that an AI conclusion is true, that the signer had authority, or that a record is automatically admissible as legal evidence. Those claims require separate technical, organizational, and legal review. Nakamoto (2009) is included in the bibliography as foundational context for proof-of-work chaining and peer-to-peer timestamping, not as proof of this implementation.
+
 ## Run
 
 Open index.html through GitHub Pages or a local static web server. Use Run finite audit to process the configured finite range and append receipts. Use Verify ledger to recompute the local receipt chain. Export JSONL for review.

@@ -11,3 +11,13 @@ test("Koopman ordering cannot discard segments",()=>{const plan=buildSegmentPlan
 test("receipt payload and chain verify",async()=>{const a=await createReceipt(1,"GENESIS",{jobId:"test",count:5}),b=await createReceipt(2,a.receiptHash,{jobId:"test",count:7});assert.equal(await verifyReceipt(a),true);assert.equal(await verifyReceipt(b),true);assert.equal(await verifyReceipt({...b,payload:{jobId:"tampered",count:7}}),false);});
 
 test("Catalan rotation graph is the five-vertex associahedron pentagon",()=>{const g=catalanRotationGraph();assert.equal(g.nodes.length,5);assert.equal(g.edges.length,5);const degree=new Map(g.nodes.map(n=>[n.id,0]));for(const [a,b] of g.edges){degree.set(a,degree.get(a)+1);degree.set(b,degree.get(b)+1);}for(const d of degree.values())assert.equal(d,2);});
+
+import {readFile} from "node:fs/promises";
+import {Script} from "node:vm";
+test("browser dashboard module script parses",async()=>{
+ const html=await readFile(new URL("../index.html",import.meta.url),"utf8");
+ const match=html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
+ assert.ok(match,"module script must exist");
+ const source=match[1].replace(/^import .*?;\\s*$/gm,"");
+ assert.doesNotThrow(()=>new Script(source));
+});
