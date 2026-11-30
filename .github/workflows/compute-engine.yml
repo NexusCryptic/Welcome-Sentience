@@ -1,0 +1,24 @@
+name: Koopman Catalan Compute Tests
+on:
+  pull_request:
+    paths:
+      - "living-system/compute/**"
+      - ".github/workflows/compute-engine.yml"
+  push:
+    branches: [main]
+    paths:
+      - "living-system/compute/**"
+      - ".github/workflows/compute-engine.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run finite-space, Catalan, ARX, and receipt tests
+        run: node --test living-system/compute/test/engine.test.mjs

@@ -312,6 +312,20 @@
         "devices",
         "living-system"
       ]
+    },
+    {
+      "id": "koopman-catalan-graph",
+      "name": "Koopman × Catalan computation graph",
+      "kind": "research",
+      "state": "Source and local browser computation · automated tests configured",
+      "desc": "Finite-space partitioning across five Catalan C3 trees, evidence-bounded Koopman scheduling, reversible 256-bit ARX diagnostics, SHA-256 segment digests, and local chained JSONL receipts. Does not claim external mining or blockchain consensus.",
+      "url": "https://github.com/NexusCryptic/Welcome-Sentience/tree/main/living-system/compute",
+      "edges": [
+        "welcome",
+        "living-system",
+        "hccgn-mining",
+        "hamiltonian-test"
+      ]
     }
   ],
   "boundaries": [
