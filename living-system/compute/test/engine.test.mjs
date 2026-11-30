@@ -16,8 +16,9 @@ import {readFile} from "node:fs/promises";
 import {Script} from "node:vm";
 test("browser dashboard module script parses",async()=>{
  const html=await readFile(new URL("../index.html",import.meta.url),"utf8");
- const match=html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
- assert.ok(match,"module script must exist");
- const source=match[1].replace(/^import .*?;\\s*$/gm,"");
+ const open="<script type=\"module\">",close="</script>";
+ const start=html.indexOf(open),end=html.indexOf(close,start+open.length);
+ assert.ok(start>=0&&end>start,"module script must exist");
+ const source=html.slice(start+open.length,end).split("\n").filter(line=>!line.trimStart().startsWith("import ")).join("\n");
  assert.doesNotThrow(()=>new Script(source));
 });
