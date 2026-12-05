@@ -47,4 +47,4 @@ The pins record the branch heads observed during this audit; they are not immuta
 
 ## Current limitation
 
-The two upstream repository heads were retrieved successfully. Their full build contracts, license files, and runtime tests have not yet been audited in this pass. Therefore this branch registers them as pinned external sources rather than claiming they are already merged or packaged as executable dependencies.
+The two upstream repository heads were retrieved successfully and are now linked under `modules/` as Git submodules, pinned to those exact commits. Their full build contracts, license files, and runtime tests have not yet been audited in this pass. The submodules preserve upstream histories and make source checkouts reproducible; they do not yet establish a unified executable build or prove API compatibility.
