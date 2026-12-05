@@ -1,1 +1,81 @@
-"{\n  \"schema\": \"gaia.repository-fabric.v1\",\n  \"revision\": \"0.1.0\",\n  \"as_of\": \"2026-12-04\",\n  \"canonical_product\": {\n    \"repository\": \"NexusCryptic/Welcome-Sentience\",\n    \"branch\": \"main\",\n    \"observed_head\": \"c8a83865720fcaa2a4ec521a0dd138426f370e73\",\n    \"role\": \"public product gateway, manifest-driven mesh index, integration documentation\"\n  },\n  \"repositories\": [\n    {\n      \"id\": \"welcome-sentience\",\n      \"repository\": \"NexusCryptic/Welcome-Sentience\",\n      \"branch\": \"main\",\n      \"observed_commit\": \"c8a83865720fcaa2a4ec521a0dd138426f370e73\",\n      \"role\": \"canonical product shell and public integration root\",\n      \"integration\": \"root\",\n      \"evidence\": \"VERIFIED\"\n    },\n    {\n      \"id\": \"ideal-enigma\",\n      \"repository\": \"machackabook/ideal-enigma\",\n      \"branch\": \"main\",\n      \"observed_commit\": \"3fb3deb3bfae6eb72e271468f8ed480d89945539\",\n      \"role\": \"UNIOMNI source index, local runtime, ingestion and worker workstream\",\n      \"integration\": \"pinned external source; submodule/package conversion pending license and API contract review\",\n      \"evidence\": \"VERIFIED\"\n    },\n    {\n      \"id\": \"gaia-the-nexus-generation\",\n      \"repository\": \"machackabook/Gaia-The-Nexus-Generation\",\n      \"branch\": \"main\",\n      \"observed_commit\": \"6b87a82c129a547093b04f1d64a6a3304606d780\",\n      \"role\": \"GAIA public engineering and product architecture workstream\",\n      \"integration\": \"pinned external source; submodule/package conversion pending license and API contract review\",\n      \"evidence\": \"VERIFIED\"\n    }\n  ],\n  \"in_repo_modules\": [\n    {\n      \"id\": \"living-system\",\n      \"path\": \"living-system/\",\n      \"role\": \"source-first computational publication\",\n      \"integration\": \"first-party module inside canonical repository\",\n      \"evidence\": \"OBSERVED\"\n    },\n    {\n      \"id\": \"forensics\",\n      \"path\": \"forensics/\",\n      \"role\": \"lineage, ERD, privacy boundary and source dependency registry\",\n      \"integration\": \"first-party module inside canonical repository\",\n      \"evidence\": \"PROPOSED\"\n    }\n  ],\n  \"service_surfaces\": [\n    {\n      \"id\": \"gaia-memory-bridge\",\n      \"url\": \"https://gaia-nexus-memory-bridge.machackabook.chatgpt.site\",\n      \"role\": \"owner-authenticated memory service\",\n      \"integration\": \"external authenticated service; no private records embedded\",\n      \"evidence\": \"OBSERVED\"\n    },\n    {\n      \"id\": \"sos-workspace\",\n      \"url\": \"https://aistudio.google.com/\",\n      \"role\": \"prototype and research workspace\",\n      \"integration\": \"external workspace; account access independently controlled\",\n      \"evidence\": \"REPORTED\"\n    }\n  ],\n  \"governance\": {\n    \"source_policy\": \"Preserve upstream repositories; integrate by pinned revision and explicit contracts before vendoring.\",\n    \"merge_policy\": \"No upstream main branch is rewritten or force-merged by this package.\",\n    \"promotion\": \"Observe -> Propose -> Validate -> Approve -> Promote.\",\n    \"secrets\": \"No credentials, cookies, tokens, device serials, private addresses, or raw PII in public manifests.\",\n    \"release_gate\": \"License review, dependency pin verification, schema migration tests, privacy review, build tests, and signed release receipt.\"\n  }\n}\n"
+{
+  "schema": "gaia.repository-fabric.v1",
+  "revision": "0.1.0",
+  "as_of": "2026-12-04",
+  "canonical_product": {
+    "repository": "NexusCryptic/Welcome-Sentience",
+    "branch": "main",
+    "observed_head": "c8a83865720fcaa2a4ec521a0dd138426f370e73",
+    "role": "public product gateway, manifest-driven mesh index, integration documentation"
+  },
+  "repositories": [
+    {
+      "id": "welcome-sentience",
+      "repository": "NexusCryptic/Welcome-Sentience",
+      "branch": "main",
+      "observed_commit": "c8a83865720fcaa2a4ec521a0dd138426f370e73",
+      "role": "canonical product shell and public integration root",
+      "integration": "root",
+      "evidence": "VERIFIED"
+    },
+    {
+      "id": "ideal-enigma",
+      "repository": "machackabook/ideal-enigma",
+      "branch": "main",
+      "observed_commit": "3fb3deb3bfae6eb72e271468f8ed480d89945539",
+      "role": "UNIOMNI source index, local runtime, ingestion and worker workstream",
+      "integration": "git-submodule: modules/ideal-enigma",
+      "evidence": "VERIFIED",
+      "commit_pin": "3fb3deb3bfae6eb72e271468f8ed480d89945539"
+    },
+    {
+      "id": "gaia-the-nexus-generation",
+      "repository": "machackabook/Gaia-The-Nexus-Generation",
+      "branch": "main",
+      "observed_commit": "6b87a82c129a547093b04f1d64a6a3304606d780",
+      "role": "GAIA public engineering and product architecture workstream",
+      "integration": "git-submodule: modules/gaia-the-nexus-generation",
+      "evidence": "VERIFIED",
+      "commit_pin": "6b87a82c129a547093b04f1d64a6a3304606d780"
+    }
+  ],
+  "in_repo_modules": [
+    {
+      "id": "living-system",
+      "path": "living-system/",
+      "role": "source-first computational publication",
+      "integration": "first-party module inside canonical repository",
+      "evidence": "OBSERVED"
+    },
+    {
+      "id": "forensics",
+      "path": "forensics/",
+      "role": "lineage, ERD, privacy boundary and source dependency registry",
+      "integration": "first-party module inside canonical repository",
+      "evidence": "PROPOSED"
+    }
+  ],
+  "service_surfaces": [
+    {
+      "id": "gaia-memory-bridge",
+      "url": "https://gaia-nexus-memory-bridge.machackabook.chatgpt.site",
+      "role": "owner-authenticated memory service",
+      "integration": "external authenticated service; no private records embedded",
+      "evidence": "OBSERVED"
+    },
+    {
+      "id": "sos-workspace",
+      "url": "https://aistudio.google.com/",
+      "role": "prototype and research workspace",
+      "integration": "external workspace; account access independently controlled",
+      "evidence": "REPORTED"
+    }
+  ],
+  "governance": {
+    "source_policy": "Preserve upstream repositories as Git submodules pinned to reviewed commits; integrate executable modules through explicit contracts.",
+    "merge_policy": "No upstream main branch is rewritten or force-merged by this package.",
+    "promotion": "Observe -> Propose -> Validate -> Approve -> Promote.",
+    "secrets": "No credentials, cookies, tokens, device serials, private addresses, or raw PII in public manifests.",
+    "release_gate": "License review, dependency pin verification, schema migration tests, privacy review, build tests, and signed release receipt."
+  }
+}
