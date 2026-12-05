@@ -1,0 +1,137 @@
+{
+  "schema": "gaia.forensic-lineage.v1",
+  "as_of": "2026-12-04",
+  "historical_ir_database_schema": "NOT_LOCATED_IN_SEARCHED_SOURCES",
+  "schema_status": "PROPOSED_RECONSTRUCTION",
+  "stages": [
+    {
+      "stage": "ORIGIN",
+      "date": "2025-07-26",
+      "evidence": "REPORTED",
+      "finding": "Technical specifications state the RESONANCE genesis date."
+    },
+    {
+      "stage": "RECORD",
+      "date": "2025-08-02",
+      "evidence": "REPORTED",
+      "finding": "Nexus onboarding document states its project snapshot date."
+    },
+    {
+      "stage": "RECORD",
+      "date": "2025-08-06",
+      "evidence": "VERIFIED",
+      "finding": "Welcome-Sentience initial repository commit exists; earliest inspected commit unsigned."
+    },
+    {
+      "stage": "DESIGN",
+      "date": "2025-08-06",
+      "evidence": "OBSERVED",
+      "finding": "Early repository source establishes the public Nexus entry point."
+    },
+    {
+      "stage": "IMPLEMENTATION",
+      "date": "2025-10-13",
+      "evidence": "VERIFIED",
+      "finding": "README update exists in Git history."
+    },
+    {
+      "stage": "DESIGN",
+      "date": "2026-09-02",
+      "evidence": "OBSERVED",
+      "finding": "ADAM structure file documents lifecycle, source authority, and Memory Fabric."
+    },
+    {
+      "stage": "IMPLEMENTATION",
+      "date": "2026-09-27",
+      "evidence": "OBSERVED",
+      "finding": "Historical HTML, JavaScript, server, and PDF artifacts appear in corpus."
+    },
+    {
+      "stage": "INTEGRATION",
+      "date": "2026-09-27",
+      "evidence": "INFERRED",
+      "finding": "Cross-artifact relationships connect runtime, visualization, devices, telemetry, and memory."
+    },
+    {
+      "stage": "IMPLEMENTATION",
+      "date": "2026-10-24",
+      "evidence": "OBSERVED",
+      "finding": "Harvester Web Live Runtime artifact modification metadata."
+    },
+    {
+      "stage": "INTEGRATION",
+      "date": "2026-11-24",
+      "evidence": "VERIFIED",
+      "finding": "Privacy-bounded manifest-driven public mesh published."
+    },
+    {
+      "stage": "OPERATION",
+      "date": "2026-11-24",
+      "evidence": "OBSERVED",
+      "finding": "Public index source implements search and mesh navigation; uptime not independently checked."
+    },
+    {
+      "stage": "REVISION",
+      "date": "2026-11-24",
+      "evidence": "VERIFIED",
+      "finding": "Signed commits record mesh, topology, and Living System revisions."
+    },
+    {
+      "stage": "VALIDATION",
+      "date": "2026-11-24",
+      "evidence": "VERIFIED",
+      "finding": "Inspected commits report valid signatures; no application certification implied."
+    },
+    {
+      "stage": "VALIDATION",
+      "date": "2026-12-04",
+      "evidence": "OBSERVED",
+      "finding": "No historical IRDatabase DDL located in searched sources."
+    },
+    {
+      "stage": "ARCHIVAL",
+      "date": "2026-12-04",
+      "evidence": "OBSERVED",
+      "finding": "ADAM documentation describes append-only provenance and archival lifecycle."
+    },
+    {
+      "stage": "ARCHIVAL",
+      "date": "NEXT_RELEASE",
+      "evidence": "PROPOSED",
+      "finding": "Pin dependencies, approve schema, redact metadata, and publish signed release receipts."
+    }
+  ],
+  "privacy": {
+    "excluded": [
+      "PII",
+      "credentials",
+      "tokens",
+      "cookies",
+      "raw_device_serials",
+      "MAC_addresses",
+      "private_IP_addresses",
+      "private_vault_paths"
+    ],
+    "device_identifier": "salted_or_keyed_fingerprint_reference_only"
+  },
+  "source_repositories": [
+    {
+      "repository": "NexusCryptic/Welcome-Sentience",
+      "branch": "main",
+      "observed_commit": "c8a83865720fcaa2a4ec521a0dd138426f370e73",
+      "role": "canonical product root"
+    },
+    {
+      "repository": "machackabook/ideal-enigma",
+      "branch": "main",
+      "observed_commit": "3fb3deb3bfae6eb72e271468f8ed480d89945539",
+      "role": "UNIOMNI source/runtime"
+    },
+    {
+      "repository": "machackabook/Gaia-The-Nexus-Generation",
+      "branch": "main",
+      "observed_commit": "6b87a82c129a547093b04f1d64a6a3304606d780",
+      "role": "GAIA engineering"
+    }
+  ]
+}
