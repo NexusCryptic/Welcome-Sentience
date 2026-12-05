@@ -1,0 +1,28 @@
+name: Forward repository event to TheLedger
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    types: [opened, synchronize, closed, reopened]
+  release:
+    types: [published]
+jobs:
+  dispatch:
+    if: ${{ secrets.GH_PAT != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send sanitized event receipt
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          SOURCE_REPOSITORY: ${{ github.repository }}
+          SOURCE_EVENT: ${{ github.event_name }}
+          SOURCE_COMMIT: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          gh api --method POST repos/machackabook/TheLedgerIndex/dispatches \
+            -H "Accept: application/vnd.github+json" \
+            -f event_type=nexus-event \
+            -f client_payload[delivery_id]="$RUN_ID-$SOURCE_EVENT" \
+            -f client_payload[source_repository]="$SOURCE_REPOSITORY" \
+            -f client_payload[source_event]="$SOURCE_EVENT" \
+            -f client_payload[source_commit]="$SOURCE_COMMIT"
