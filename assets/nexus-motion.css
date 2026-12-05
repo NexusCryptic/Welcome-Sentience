@@ -25,7 +25,7 @@ body.nx-pointer #nx-cursor{opacity:.9}body.nx-pointer a:hover~#nx-cursor{width:3
 
 /* NEXUS MOTION ENGINE v2 */
 .nx-progress{position:fixed;z-index:1002;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,#ffcc00,#00e5ff,#9932cc,#34d399);box-shadow:0 0 16px #00e5ff;pointer-events:none}
-.nx-field{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22;pointer-events:none}
+.nx-field{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22;pointer-events:none}body>*:not(.nx-field):not(.nx-progress):not(.nx-cursor):not(.nx-edge):not(.nx-visit-mark){position:relative;z-index:1}
 .nx-cursor{position:fixed;z-index:1001;left:0;top:0;width:0;height:0;pointer-events:none}
 .nx-cursor-core{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#ffcc00;box-shadow:0 0 12px #ffcc00}
 .nx-cursor-halo{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border:1px solid #00e5ff;border-radius:50%;box-shadow:0 0 18px #00e5ff55;transition:transform .2s,border-color .2s}
