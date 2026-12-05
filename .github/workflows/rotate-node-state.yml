@@ -1,0 +1,49 @@
+name: Rotate public node state
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: public-node-state
+  cancel-in-progress: true
+jobs:
+  rotate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Generate bounded rotation manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          epoch="$(date -u +%s)"
+          rotation="$((epoch / 21600))"
+          updated="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          cat > data/node-state.json <<EOF
+          {
+            "schema": "nexus-node-state/v1",
+            "rotation": $rotation,
+            "updated_at": "$updated",
+            "rotation_window_hours": 6,
+            "source": "GitHub Actions scheduled node-state refresh",
+            "note": "This public manifest controls visual rotation only. It is not visitor analytics or live infrastructure telemetry."
+          }
+          EOF
+      - name: Commit changed node state
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/node-state.json
+          if git diff --cached --quiet; then
+            echo "Node state unchanged; no commit required."
+          else
+            git commit -m "chore: rotate public node state"
+            git push origin HEAD:main
+          fi
