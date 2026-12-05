@@ -34,3 +34,7 @@ Current animated scenes are Canvas-generated rather than embedded videos. This a
 - Uses IntersectionObserver to pause scene animation outside the viewport.
 - Pauses animation when the browser tab is hidden.
 - Uses first-party assets only.
+
+## Release record
+
+Engine v2.0.0 was committed with the Welcome Sentience and TheLedger integrations. The Pages workflow uses the v4 artifact action, and the deployment workflow completed successfully on the initial v2 rollout. Later edits are included in the repository source; their own deployment run must be checked independently.
