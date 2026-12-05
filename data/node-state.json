@@ -1,8 +1,14 @@
 {
-  "schema": "nexus-node-state/v1",
+  "schema": "nexus-node-state/v2",
+  "engine": "NEXUS-LIVING-INTERFACE",
+  "engine_version": "2.0.0",
   "rotation": 0,
   "updated_at": "2026-12-04T00:00:00Z",
   "rotation_window_hours": 6,
+  "page_profiles": {
+    "welcome": ["GENESIS ORBIT", "SIGNAL BLOOM", "NEXUS FIELD", "AETHER DRIFT"],
+    "ledger": ["PROVENANCE ORBIT", "MEMORY LATTICE", "CHRONICLE TIDE", "EVIDENCE BLOOM"]
+  },
   "source": "GitHub Actions scheduled node-state refresh",
-  "note": "This public manifest controls visual rotation only. It is not visitor analytics or live infrastructure telemetry."
+  "note": "Public visual configuration only; not visitor analytics or live infrastructure telemetry."
 }
