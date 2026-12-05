@@ -11,7 +11,8 @@
 - **Evidence class:** VERIFIED — the public repository file was fetched and inspected.
 - **Impact:** anyone able to read the public repository may obtain the value. If it is active or reused, it may permit unauthorized access.
 - **Immediate response:** revoke or rotate the credential at its issuing system; invalidate related sessions/tokens where applicable; inspect access logs; check for reuse; do not merely delete the visible string.
-- **Repository remediation:** replace the value with a placeholder such as `[REDACTED — retrieve from secret manager]`; move active secrets to a managed secret store; scan the full repository and history; if the secret was committed, evaluate history rewriting after coordinating collaborators.
+- **Branch remediation completed:** this review branch replaces the visible value in `TECHNICAL_SPECIFICATIONS.html` with `[REDACTED — retrieve from secret manager]`.
+- **Remaining repository remediation:** the credential-like value may still exist in prior Git objects and the base branch history. Rotate/revoke it first; then scan the full repository and coordinate any history rewrite. Move active secrets to a managed secret store.
 - **Validation:** confirm the old value is rejected, the replacement is not present in repository search/history where policy requires removal, and the runtime reads secrets from an authorized secret provider.
 
 ## Privacy boundary for this package
