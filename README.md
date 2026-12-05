@@ -22,3 +22,15 @@ The public page links to public source and research records while preserving the
 - [Repository fabric and pinned source manifest](./forensics/repository-fabric.md)
 
 The schema is explicitly a proposed reconstruction: no authoritative historical IRDatabase DDL was located in the sources searched for this audit.
+
+## Full source checkout
+
+Clone the product and its pinned upstream source repositories together:
+
+```bash
+git clone --recurse-submodules https://github.com/NexusCryptic/Welcome-Sentience.git
+cd Welcome-Sentience
+git submodule status
+```
+
+For an existing checkout, run `git submodule update --init --recursive`. Upstream repositories retain their own histories; the submodule commits are pinned in this product branch.
