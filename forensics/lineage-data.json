@@ -29,7 +29,7 @@
       "finding": "Early repository source establishes the public Nexus entry point."
     },
     {
-      "stage": "IMPLEMENTATION",
+      "stage": "REVISION",
       "date": "2025-10-13",
       "evidence": "VERIFIED",
       "finding": "README update exists in Git history."
