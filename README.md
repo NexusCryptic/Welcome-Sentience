@@ -20,6 +20,7 @@ The public page links to public source and research records while preserving the
 - [IRDatabase ERD and privacy boundary](./forensics/IRDATABASE_ERD.md)
 - [Proposed PostgreSQL schema (not a recovered historical schema)](./forensics/schema/irdatabase.proposed.sql)
 - [Repository fabric and pinned source manifest](./forensics/repository-fabric.md)
+- [Redacted security findings](./forensics/SECURITY_FINDINGS.md)
 
 The schema is explicitly a proposed reconstruction: no authoritative historical IRDatabase DDL was located in the sources searched for this audit.
 
