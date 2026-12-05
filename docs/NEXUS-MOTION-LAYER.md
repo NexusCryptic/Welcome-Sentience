@@ -1,28 +1,36 @@
-# Nexus motion layer
+# Nexus Living Interface Engine v2
 
-The public Welcome Sentience and TheLedger pages load a shared, first-party motion layer from `assets/`.
+Shared first-party motion runtime for Welcome Sentience and TheLedger.
 
-## Behaviors
-- Pointer-following cursor halo on fine-pointer devices.
-- Animated ambient canvas field and page-specific orbital scene.
-- Scene animation starts when the scene enters the viewport and pauses when it leaves.
-- Scroll progress indicator and section navigation rail.
-- Intersection-based content reveals.
-- Per-page, per-browser local visit counter and per-view visual seed.
-- Reduced-motion and coarse-pointer fallbacks.
-- Scheduled public node-state manifest refresh every six hours.
+## Page-aware scene system
+- Welcome Sentience rotates through Genesis Orbit, Signal Bloom, Nexus Field, and Aether Drift.
+- TheLedger rotates through Provenance Orbit, Memory Lattice, Chronicle Tide, and Evidence Bloom.
+- A per-visit seed changes the scene arrangement and visual rotation.
+- The six-hour public node-state manifest adds a scheduled palette rotation.
+- Scene geometry is rendered locally with Canvas; no third-party media host is contacted.
 
-## Rotation and counting boundaries
-`data/node-state.json` is a public visual rotation manifest refreshed by GitHub Actions. It is not a live telemetry feed.
+## Motion and interaction
+- Cursor core, halo, hover expansion, click pulse, and a short fading pointer trail on fine-pointer devices.
+- Ambient network field with animated nodes and connection lines.
+- Animated orbital scene beneath each page hero.
+- Scroll progress line, section waypoint rail, and reveal-on-entry transitions.
+- Scene and ambient animation pause when the document is hidden; the hero scene pauses when outside the viewport.
+- Coarse-pointer layouts omit cursor and side-rail UI.
 
-The visit counter is stored only in the visitor's own browser using localStorage. It is not a global page-view count and is not transmitted to the project. Do not describe it as total visitors.
+## Privacy and analytics boundaries
+- Per-page visit number is local to the visitor's browser via localStorage.
+- The local visit number is not a global count and is never transmitted.
+- The public node-state JSON is visual configuration, not visitor telemetry.
+- No camera, microphone, geolocation, sensor, cookie, or third-party analytics collection is used.
+- A global page-view counter requires a separate first-party aggregate endpoint and an explicit retention/privacy policy. It is not inferred from local counters or GitHub Pages traffic.
 
-## Media boundary
-The current cinematic scroll scenes are self-contained Canvas animations, not embedded video files. They avoid third-party media calls, autoplay restrictions, bandwidth-heavy downloads, and external tracking. Actual video clips can be added later as locally hosted, muted, looping, `playsinline` assets with `preload="none"` and IntersectionObserver-controlled playback.
+## Media
+Current animated scenes are Canvas-generated rather than embedded videos. This avoids third-party autoplay, external tracking, and large media downloads. Future video moments should be locally hosted, muted, looping, inline-playback, lazy-loaded, and controlled by IntersectionObserver; reduced-motion users should receive a static poster.
 
 ## Accessibility and performance
-- Honors `prefers-reduced-motion`.
-- Hides cursor effects and side rails on coarse-pointer/mobile layouts.
-- Uses device-pixel-ratio caps for canvas rendering.
-- Does not request camera, microphone, location, or device sensors.
-- No third-party analytics or remote media dependencies are introduced.
+- Honors prefers-reduced-motion.
+- Hides cursor and edge decorations on coarse pointers and small viewports.
+- Caps device-pixel ratio for canvas surfaces.
+- Uses IntersectionObserver to pause scene animation outside the viewport.
+- Pauses animation when the browser tab is hidden.
+- Uses first-party assets only.
