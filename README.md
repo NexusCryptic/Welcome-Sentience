@@ -12,3 +12,13 @@ Welcome Sentience is the public entry point for **GAIA's Ethernet: The Nexus Gen
 
 The public page links to public source and research records while preserving the owner-authenticated boundary of the GAIA Nexus Memory Bridge. Provider links do not imply that a specific account, integration, or deployment has been verified.
 
+
+## Forensic lineage package
+
+- [Open the interactive lineage and ERD view](./forensics/index.html)
+- [Chronological evidence timeline](./forensics/LINEAGE_TIMELINE.md)
+- [IRDatabase ERD and privacy boundary](./forensics/IRDATABASE_ERD.md)
+- [Proposed PostgreSQL schema (not a recovered historical schema)](./forensics/schema/irdatabase.proposed.sql)
+- [Repository fabric and pinned source manifest](./forensics/repository-fabric.md)
+
+The schema is explicitly a proposed reconstruction: no authoritative historical IRDatabase DDL was located in the sources searched for this audit.
