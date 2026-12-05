@@ -1,0 +1,6 @@
+[submodule "ideal-enigma"]
+	path = modules/ideal-enigma
+	url = https://github.com/machackabook/ideal-enigma.git
+[submodule "gaia-the-nexus-generation"]
+	path = modules/gaia-the-nexus-generation
+	url = https://github.com/machackabook/Gaia-The-Nexus-Generation.git

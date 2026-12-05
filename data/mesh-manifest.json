@@ -16,7 +16,8 @@
         "bridge",
         "research",
         "sos",
-        "cloudflare"
+        "cloudflare",
+        "forensics"
       ]
     },
     {
@@ -311,6 +312,20 @@
         "welcome",
         "devices",
         "living-system"
+      ]
+    },
+    {
+      "id": "forensics",
+      "name": "Forensic Lineage & IRDatabase",
+      "kind": "infrastructure",
+      "state": "Review branch · proposed schema reconstruction",
+      "desc": "Chronological evidence timeline, privacy-bounded ERD, proposed PostgreSQL schema, and pinned repository fabric. Historical IRDatabase DDL was not located; schema remains proposed.",
+      "url": "https://github.com/NexusCryptic/Welcome-Sentience/blob/forensics/lineage-erd-fabric-v1/forensics/index.html",
+      "edges": [
+        "welcome",
+        "ideal",
+        "living-system",
+        "bridge"
       ]
     }
   ],
