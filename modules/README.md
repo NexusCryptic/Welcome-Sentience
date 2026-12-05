@@ -10,10 +10,12 @@ This directory is populated by Git submodules, pinned to reviewed upstream commi
 Clone the product with:
 
 ```bash
-git clone --recurse-submodules https://github.com/NexusCryptic/Welcome-Sentience.git
+git clone -b forensics/lineage-erd-fabric-v1 --recurse-submodules https://github.com/NexusCryptic/Welcome-Sentience.git
 cd Welcome-Sentience
 git submodule status
 ```
+
+After the review branch is merged, the default-branch clone command can omit `-b forensics/lineage-erd-fabric-v1`.
 
 For an existing checkout:
 
