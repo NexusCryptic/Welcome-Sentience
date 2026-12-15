@@ -116,8 +116,9 @@ def main():
     def run(args):
         proc=subprocess.run(args,cwd=TEX.parent,env=env,text=True,capture_output=True,check=False)
         if proc.returncode:
-            log=OUTPUT/"main.log"; tail=log.read_text(errors="replace")[-5000:] if log.exists() else proc.stdout[-3000:]
-            raise RuntimeError("Build command failed: "+ " ".join(args)+"\n"+tail)
+            log=OUTPUT/"main.log"; tail=log.read_text(errors="replace")[-5000:] if log.exists() else ""
+            details="\n".join(part for part in (proc.stdout, proc.stderr) if part.strip())
+            raise RuntimeError("Build command failed: "+ " ".join(args)+"\nCOMMAND OUTPUT:\n"+details+"\nLOG TAIL:\n"+tail)
     run(command)
     run([require("bibtex"),str(OUTPUT/"main")])
     idx=OUTPUT/"main.idx"
