@@ -1,0 +1,118 @@
+name: NEXUS Mesh Receipt
+
+on:
+  repository_dispatch:
+    types: [nexus_mesh_update]
+
+permissions:
+  contents: read
+
+jobs:
+  receive:
+    name: Validate lattice-addressed event and publish receipt
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate event envelope, lattice address, and integrity
+        id: validate
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const p = context.payload.client_payload || {};
+            const fail = message => core.setFailed(message);
+            const approvedSource = "Azazeleous/CRYPTIC";
+
+            if (!["nexus-mesh/1", "nexus-mesh/2"].includes(p.protocol)) return fail("Unsupported mesh protocol.");
+            if (p.source?.repository !== approvedSource) return fail("Unapproved mesh source.");
+            if (!/^[0-9a-f]{40}$/i.test(p.source?.commit || "")) return fail("Invalid source commit SHA.");
+            if (!Number.isSafeInteger(p.source?.workflow_run_id)) return fail("Invalid source workflow run ID.");
+            if (!Number.isSafeInteger(p.beat)) return fail("Invalid workflow beat.");
+            if (!Number.isFinite(Date.parse(p.observed_at || ""))) return fail("Invalid observed_at timestamp.");
+            if (!/^https:\/\/github\.com\/Azazeleous\/CRYPTIC\/actions\/runs\/[0-9]+$/.test(p.source?.workflow_run_url || "")) return fail("Invalid source workflow URL.");
+
+            const base = {
+              protocol: p.protocol,
+              source: {
+                repository: p.source.repository,
+                commit: p.source.commit,
+                workflow_run_id: p.source.workflow_run_id,
+                workflow_run_url: p.source.workflow_run_url
+              },
+              observed_at: p.observed_at,
+              beat: p.beat
+            };
+
+            const crypto = require("crypto");
+            const sha256Hex = value => crypto.createHash("sha256").update(value, "utf8").digest("hex");
+
+            if (p.protocol === "nexus-mesh/2") {
+              const routeDigest = sha256Hex(JSON.stringify(base));
+              const nodeId = parseInt(routeDigest.slice(0, 8), 16) % 625;
+              const x = Math.floor(nodeId / 125) - 2;
+              const r1 = nodeId % 125;
+              const y = Math.floor(r1 / 25) - 2;
+              const r2 = r1 % 25;
+              const z = Math.floor(r2 / 5) - 2;
+              const t = (r2 % 5) - 2;
+              const expectedLattice = {
+                schema: "gaia-lattice/1",
+                dimension: 4,
+                bounds: { min: -2, max: 2 },
+                node_count: 625,
+                edge_count: 2000,
+                node_id: nodeId,
+                coordinates: { x, y, z, t },
+                placement: "deterministic-routing-coordinate-only",
+                route_digest: routeDigest
+              };
+              if (JSON.stringify(p.lattice) !== JSON.stringify(expectedLattice)) return fail("Lattice schema, route digest, node ID, or coordinates mismatch.");
+              base.lattice = p.lattice;
+            }
+
+            const canonical = JSON.stringify(base);
+            const sha256 = sha256Hex(canonical);
+            if (sha256 !== p.integrity?.sha256) return fail("SHA-256 integrity mismatch.");
+
+            let hash = 0x811c9dc5;
+            for (const byte of Buffer.from(canonical, "utf8")) {
+              hash ^= byte;
+              hash = Math.imul(hash, 0x01000193) >>> 0;
+            }
+            const fnv1a32 = hash.toString(16).padStart(8, "0");
+            if (fnv1a32 !== p.integrity?.fnv1a32) return fail("FNV-1a diagnostic fingerprint mismatch.");
+
+            const receipt = {
+              receipt_protocol: "nexus-mesh-receipt/2",
+              receiver: context.repo.owner + "/" + context.repo.repo,
+              received_at: new Date().toISOString(),
+              github_delivery_id: context.payload.sender?.id || null,
+              event: p,
+              lattice_address: p.lattice ? {
+                schema: p.lattice.schema,
+                node_id: p.lattice.node_id,
+                coordinates: p.lattice.coordinates,
+                placement: p.lattice.placement
+              } : null,
+              validation: {
+                envelope: "valid",
+                lattice: p.protocol === "nexus-mesh/2" ? "valid" : "not-present-legacy-v1",
+                sha256: "valid",
+                fnv1a32: "valid-diagnostic-only"
+              },
+              effect: "receipt-only; no source code or repository state changed"
+            };
+
+            const fs = require("fs");
+            const path = require("path");
+            const out = path.join(process.env.RUNNER_TEMP, "nexus-mesh-receipt.json");
+            fs.writeFileSync(out, JSON.stringify(receipt, null, 2) + "\n", { mode: 0o600 });
+            core.setOutput("receipt_path", out);
+            core.notice("Mesh event validated. Receipt contains the lattice address; receiver remains independently operable.");
+
+      - name: Publish receipt artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-mesh-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/nexus-mesh-receipt.json
+          if-no-files-found: error
+          retention-days: 30
