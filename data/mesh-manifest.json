@@ -19,7 +19,8 @@
         "cloudflare",
         "theledger",
         "editorial",
-        "technical-specs"
+        "technical-specs",
+        "invitation-archive"
       ]
     },
     {
@@ -354,6 +355,20 @@
         "welcome",
         "theledger",
         "editorial"
+      ]
+    },
+    {
+      "id": "invitation-archive",
+      "name": "Historical invitation edition",
+      "kind": "editorial",
+      "state": "Preserved HTML variant · public-safe static page",
+      "desc": "Archived responsive invitation surface preserved as a subpage so it does not replace the central Welcome Sentience gateway. Includes backlinks to the public hub, TheLedger, editorial companion and technical appendix.",
+      "url": "https://nexuscryptic.github.io/Welcome-Sentience/invitation/",
+      "edges": [
+        "welcome",
+        "theledger",
+        "editorial",
+        "technical-specs"
       ]
     }
   ],
