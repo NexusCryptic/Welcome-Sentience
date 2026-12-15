@@ -2,7 +2,7 @@
   "schema": "gaia.ethernet.public-mesh.v1",
   "revision": "1.2.0",
   "generated": "2026-11-24",
-  "entrypoint": "https://github.com/NexusCryptic/Welcome-Sentience",
+  "entrypoint": "https://nexuscryptic.github.io/Welcome-Sentience/",
   "nodes": [
     {
       "id": "welcome",
@@ -10,13 +10,16 @@
       "kind": "core",
       "state": "Public repository · invitation page",
       "desc": "The public gateway, first-issue invitation, and canonical entry point into the project topology.",
-      "url": "https://github.com/NexusCryptic/Welcome-Sentience",
+      "url": "https://nexuscryptic.github.io/Welcome-Sentience/",
       "edges": [
         "ideal",
         "bridge",
         "research",
         "sos",
-        "cloudflare"
+        "cloudflare",
+        "theledger",
+        "editorial",
+        "technical-specs"
       ]
     },
     {
@@ -311,6 +314,46 @@
         "welcome",
         "devices",
         "living-system"
+      ]
+    },
+    {
+      "id": "theledger",
+      "name": "TheLedger public index",
+      "kind": "core",
+      "state": "Public page · central backlink verified",
+      "desc": "Public project mesh, provenance timeline and navigation surface. Links back to Welcome Sentience and to the editorial companion.",
+      "url": "https://nexuscryptic.github.io/Welcome-Sentience/theledger/",
+      "edges": [
+        "welcome",
+        "editorial",
+        "living-system"
+      ]
+    },
+    {
+      "id": "editorial",
+      "name": "A Living System editorial",
+      "kind": "research",
+      "state": "Public page · source-ledger companion",
+      "desc": "Browser editorial companion for typed Markdown and LaTeX blocks, with exportable JSONL source ledger. Includes direct navigation back to the central gateway.",
+      "url": "https://nexuscryptic.github.io/Welcome-Sentience/living-system/editorial/",
+      "edges": [
+        "welcome",
+        "theledger",
+        "research",
+        "living-system"
+      ]
+    },
+    {
+      "id": "technical-specs",
+      "name": "Technical specifications",
+      "kind": "infrastructure",
+      "state": "Public reference page",
+      "desc": "Static technical appendix with direct links to the central gateway, TheLedger and editorial companion.",
+      "url": "https://nexuscryptic.github.io/Welcome-Sentience/TECHNICAL_SPECIFICATIONS.html",
+      "edges": [
+        "welcome",
+        "theledger",
+        "editorial"
       ]
     }
   ],

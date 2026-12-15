@@ -1,6 +1,10 @@
 # Welcome Sentience
 
-**Public gateway:** [Open the GAIA Ethernet invitation and mesh index](./index.html)
+**Public gateway:** [Open Welcome Sentience](https://nexuscryptic.github.io/Welcome-Sentience/)
+
+- [TheLedger public index](https://nexuscryptic.github.io/Welcome-Sentience/theledger/)
+- [A Living System editorial companion](https://nexuscryptic.github.io/Welcome-Sentience/living-system/editorial/)
+- [Technical specifications](https://nexuscryptic.github.io/Welcome-Sentience/TECHNICAL_SPECIFICATIONS.html)
 
 Welcome Sentience is the public entry point for **GAIA's Ethernet: The Nexus Generation — Sovereign Operating Singularity (S.O.S.)**.
 

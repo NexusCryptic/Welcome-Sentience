@@ -113,15 +113,17 @@ def main():
     blocks=read_blocks(); GENERATED.mkdir(parents=True,exist_ok=True); OUTPUT.mkdir(parents=True,exist_ok=True)
     (GENERATED/"blocks.tex").write_text(make_body(blocks),encoding="utf-8")
     env=os.environ.copy(); command=[require("pdflatex"),"-interaction=nonstopmode","-halt-on-error","-output-directory",str(OUTPUT),"main.tex"]
-    def run(args):
-        proc=subprocess.run(args,cwd=TEX.parent,env=env,text=True,capture_output=True,check=False)
+    env["BIBINPUTS"] = str(TEX.parent) + os.pathsep + env.get("BIBINPUTS", "")
+    def run(args, cwd=None):
+        proc=subprocess.run(args,cwd=cwd or TEX.parent,env=env,text=True,capture_output=True,check=False)
         if proc.returncode:
-            log=OUTPUT/"main.log"; tail=log.read_text(errors="replace")[-5000:] if log.exists() else proc.stdout[-3000:]
-            raise RuntimeError("Build command failed: "+ " ".join(args)+"\n"+tail)
+            log=OUTPUT/"main.log"; tail=log.read_text(errors="replace")[-5000:] if log.exists() else ""
+            details="\n".join(part for part in (proc.stdout, proc.stderr) if part.strip())
+            raise RuntimeError("Build command failed: "+ " ".join(args)+"\nCOMMAND OUTPUT:\n"+details+"\nLOG TAIL:\n"+tail)
     run(command)
-    run([require("bibtex"),str(OUTPUT/"main")])
+    run([require("bibtex"),"main"], cwd=OUTPUT)
     idx=OUTPUT/"main.idx"
-    if idx.exists(): run([require("makeindex"),str(idx)])
+    if idx.exists(): run([require("makeindex"),"main.idx"], cwd=OUTPUT)
     run(command); run(command)
     built=OUTPUT/"main.pdf"
     if not built.exists(): raise RuntimeError("LaTeX completed without producing main.pdf")
