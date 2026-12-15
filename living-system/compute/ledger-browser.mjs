@@ -1,0 +1,8 @@
+import {createReceipt,verifyReceipt} from "./engine.mjs";
+const DB_NAME="gaia-koopman-catalan-ledger-v1",STORE="receipts";
+function openDB(){return new Promise((resolve,reject)=>{const q=indexedDB.open(DB_NAME,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains(STORE))q.result.createObjectStore(STORE,{keyPath:"sequence"});};q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});}
+export async function readReceipts(){const db=await openDB();try{return await new Promise((resolve,reject)=>{const q=db.transaction(STORE,"readonly").objectStore(STORE).getAll();q.onsuccess=()=>resolve(q.result.sort((a,b)=>a.sequence-b.sequence));q.onerror=()=>reject(q.error);});}finally{db.close();}}
+export async function appendReceipt(payload){const records=await readReceipts(),last=records.at(-1),receipt=await createReceipt(last?last.sequence+1:1,last?last.receiptHash:"GENESIS",payload),db=await openDB();
+ try{await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).add(receipt);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error("Append aborted"));});}finally{db.close();}return receipt;}
+export async function verifyLedger(){const records=await readReceipts();let prev="GENESIS";for(let i=0;i<records.length;i++){const r=records[i];if(r.sequence!==i+1||r.previousHash!==prev||!(await verifyReceipt(r)))return {valid:false,checked:i+1,failedSequence:r.sequence};prev=r.receiptHash;}return {valid:true,checked:records.length,head:prev};}
+export async function exportJSONL(){const records=await readReceipts();return records.map(x=>JSON.stringify(x)).join("\n")+(records.length?"\n":"");}
