@@ -1,0 +1,55 @@
+{
+  "schema": "neutronality.integration.v1",
+  "project": "Neutronality Unified Mesh",
+  "repository": "NexusCryptic/Welcome-Sentience",
+  "role": "sentience-interface",
+  "release": "V1 integration contract",
+  "policy": "additive-only; preserve history; no destructive replacement; production promotion requires review and tests",
+  "canonical_runtime": "Azazeleous/CRYPTIC:integrations/neutronality",
+  "symbolic_codec": "machackabook/ideal-enigma:integrations/neutronality",
+  "interfaces": {
+    "event_schema": "nexus.mesh.event.v1",
+    "allowed_event_types": [
+      "mesh.heartbeat",
+      "telemetry.pulse",
+      "raven.emit",
+      "eyte.observe",
+      "torus.tick",
+      "ingest.document",
+      "adam.gate"
+    ],
+    "local_api": "http://127.0.0.1:8787",
+    "event_transport": "AES-256-GCM authenticated encryption in canonical runtime",
+    "ledger": "SQLite append-only hash chain with verification",
+    "visual": "WebGL2 SDF torus; triangular lattice and cellular-automata overlays",
+    "ingest": "bounded UTF-8/base64 transport; base64 is encoding, not encryption"
+  },
+  "security": {
+    "default_bind": "127.0.0.1 only",
+    "remote_access": "disabled by default; require explicit device enrollment and TLS tunnel",
+    "credentials": "environment or OS-protected secret store only; never commit tokens or keys",
+    "execution": "no arbitrary remote command or code execution",
+    "telemetry": "metadata-first; no raw audio, keystrokes, or chat content by default"
+  },
+  "adam_gates": [
+    "OBSERVE",
+    "PROPOSE",
+    "VALIDATE",
+    "PROMOTE"
+  ],
+  "experimental": [
+    "Hamiltonian-inspired geometry",
+    "hash-grid-inspired procedural field",
+    "NeRF/MVImgNet adapter research only",
+    "Huffman/entropy measurements",
+    "visual-symbol transducer; not cryptography"
+  ],
+  "verification": [
+    "unit tests",
+    "schema validation",
+    "ledger verification",
+    "manual PR review",
+    "runtime smoke test"
+  ],
+  "created_utc": "2026-12-03"
+}
