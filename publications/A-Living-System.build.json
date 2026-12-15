@@ -1,0 +1,25 @@
+{
+  "publication_id": "TDOC-LIVING-SYSTEM-COMP-PUB-0001",
+  "revision": "0.1.0+ledger-7",
+  "built_at": "2026-12-15T13:26:04.388976+00:00",
+  "block_count": 7,
+  "ledger_sha256": "04d832602d4e97c4732f978afa7bb1a1c3265bd45f22b0d33623831f3d3057b4",
+  "pdf_sha256": "554d5b17cf194f969db156859adcf91acf68ce9970dc54fe842a47ea037d010d",
+  "pdf_bytes": 351387,
+  "page_count": 11,
+  "attachments": [
+    "blocks.jsonl",
+    "main.tex",
+    "references.bib",
+    "editorial-canvas.html",
+    "ALPHAXIV_RESEARCH_LEDGER.md"
+  ],
+  "capabilities": {
+    "latex_compile": "ACTIVE",
+    "bibtex": "ACTIVE",
+    "index_generation": "ACTIVE",
+    "pdf_attachments": "ACTIVE",
+    "htmx_editorial_companion": "SOURCE_ATTACHED_BROWSER_EXECUTION_REQUIRED",
+    "pdf_embedded_htmx_execution": "UNSUPPORTED_BY_DESIGN"
+  }
+}
