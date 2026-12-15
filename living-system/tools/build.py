@@ -123,7 +123,7 @@ def main():
     run(command)
     run([require("bibtex"),"main"], cwd=OUTPUT)
     idx=OUTPUT/"main.idx"
-    if idx.exists(): run([require("makeindex"),str(idx)])
+    if idx.exists(): run([require("makeindex"),"main.idx"], cwd=OUTPUT)
     run(command); run(command)
     built=OUTPUT/"main.pdf"
     if not built.exists(): raise RuntimeError("LaTeX completed without producing main.pdf")
