@@ -20,7 +20,8 @@
         "theledger",
         "editorial",
         "technical-specs",
-        "koopman-catalan-graph"
+        "koopman-catalan-graph",
+        "neutronality-contract"
       ]
     },
     {
@@ -370,6 +371,19 @@
         "theledger",
         "editorial",
         "technical-specs"
+      ]
+    },
+    {
+      "id": "neutronality-contract",
+      "name": "Neutronality Unified Mesh V1",
+      "kind": "integration",
+      "state": "Public contract · runtime source not verified",
+      "desc": "Event schema and security contract are public. Canonical runtime and symbolic codec source paths are not publicly accessible from this site; no live deployment is claimed.",
+      "url": "https://github.com/NexusCryptic/Welcome-Sentience/blob/main/integrations/neutronality/manifest.json",
+      "edges": [
+        "welcome",
+        "ideal",
+        "theledger"
       ]
     }
   ],
