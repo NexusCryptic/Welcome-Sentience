@@ -5,7 +5,7 @@ import {fileURLToPath} from "node:url";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const failures=[],pages=[];
 function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){if(entry.name===".git"||entry.name==="node_modules")continue;const full=path.join(dir,entry.name);if(entry.isDirectory())walk(full);else if(full.endsWith(".html"))pages.push(full)}}
-function attrs(html,name){return [...html.matchAll(new RegExp(name+"\\s*=\\s*[\\"']([^\\"']+)[\\"']","gi"))].map(m=>m[1].trim())}
+function attrs(html,name){const pattern=name+"\\s*=\\s*(['\\\"])(.*?)\\1";return [...html.matchAll(new RegExp(pattern,"gi"))].map(m=>m[2].trim())}
 function ids(html){return new Set([...html.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].map(m=>m[1]))}
 function checkTarget(from,raw){
  if(!raw||/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw))return;
