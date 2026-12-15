@@ -19,7 +19,8 @@
         "cloudflare",
         "theledger",
         "editorial",
-        "technical-specs"
+        "technical-specs",
+        "koopman-catalan-graph"
       ]
     },
     {
@@ -354,6 +355,21 @@
         "welcome",
         "theledger",
         "editorial"
+      ]
+    },
+    {
+      "id": "koopman-catalan-graph",
+      "name": "Koopman × Catalan finite-work graph",
+      "kind": "compute",
+      "state": "Local finite audit · evidence ledger",
+      "desc": "Five residue-class routes, complete candidate coverage, reversible ARX diagnostics and chained SHA-256 receipts. This is a local compute engine, not a mining network or inference service.",
+      "url": "https://nexuscryptic.github.io/Welcome-Sentience/living-system/compute/",
+      "edges": [
+        "welcome",
+        "research",
+        "theledger",
+        "editorial",
+        "technical-specs"
       ]
     }
   ],
