@@ -23,6 +23,7 @@ walk(ROOT);
 for(const file of pages){
  const html=fs.readFileSync(file,"utf8");
  for(const attr of ["href","src","poster","data-manifest"])for(const link of attrs(html,attr))checkTarget(file,link);
+ for(const m of html.matchAll(/\bfrom\s+["']([^"']+)["']/g))checkTarget(file,m[1]);
 }
 const manifestPath=path.join(ROOT,"data/mesh-manifest.json");
 if(fs.existsSync(manifestPath)){

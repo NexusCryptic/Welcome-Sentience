@@ -20,7 +20,9 @@
         "theledger",
         "editorial",
         "technical-specs",
-        "invitation-archive"
+        "invitation-archive",
+        "koopman-catalan-graph",
+        "neutronality-contract"
       ]
     },
     {
@@ -369,6 +371,34 @@
         "theledger",
         "editorial",
         "technical-specs"
+      ]
+    },
+    {
+      "id": "koopman-catalan-graph",
+      "name": "Koopman × Catalan finite-work graph",
+      "kind": "compute",
+      "state": "Local finite audit · evidence ledger",
+      "desc": "Five residue-class routes, complete candidate coverage, reversible ARX diagnostics and chained SHA-256 receipts. This is a local compute engine, not a mining network or inference service.",
+      "url": "https://nexuscryptic.github.io/Welcome-Sentience/living-system/compute/",
+      "edges": [
+        "welcome",
+        "research",
+        "theledger",
+        "editorial",
+        "technical-specs"
+      ]
+    },
+    {
+      "id": "neutronality-contract",
+      "name": "Neutronality Unified Mesh V1",
+      "kind": "integration",
+      "state": "Public contract · runtime source not verified",
+      "desc": "Event schema and security contract are public. Canonical runtime and symbolic codec source paths are not publicly accessible from this site; no live deployment is claimed.",
+      "url": "https://github.com/NexusCryptic/Welcome-Sentience/blob/main/integrations/neutronality/manifest.json",
+      "edges": [
+        "welcome",
+        "ideal",
+        "theledger"
       ]
     }
   ],

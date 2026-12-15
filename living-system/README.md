@@ -100,3 +100,7 @@ The browser editor's local storage is a convenience, not the canonical shared le
 - **Correctness** — Nothing claims correctness without verification.
 
 The Architect / Nexus / Cryptic News LLC / Project: The Nexus Generation: GaiaSSoul / SERIES: The Nexus of Gaia / ID: 137451921129154222|040592|433855274
+
+## Finite compute graph
+
+The [Koopman × Catalan C3 compute workbench](./compute/) runs a bounded finite-space traversal, five residue-class routes, reversible ARX diagnostics, and a locally verifiable SHA-256 receipt chain. It is a local deterministic compute tool, not a mining pool, blockchain consensus network, or AI inference provider. Its candidate evidence and limits are documented in the workbench README.
