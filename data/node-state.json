@@ -1,7 +1,7 @@
 {
   "schema": "nexus-node-state/v1",
-  "rotation": 83256,
-  "updated_at": "2026-12-27T05:40:31Z",
+  "rotation": 83258,
+  "updated_at": "2026-12-27T13:10:03Z",
   "rotation_window_hours": 6,
   "source": "GitHub Actions scheduled node-state refresh",
   "note": "This public manifest controls visual rotation only. It is not visitor analytics or live infrastructure telemetry."
